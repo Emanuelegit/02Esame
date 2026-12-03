@@ -1,58 +1,6 @@
-<?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-require_once './funzioni_php/layout.php';
-require_once './funzioni_php/form-contatti.php';
-
-$file = file_get_contents('mio-sito.json');
-$dati = json_decode($file, true);
-
-$form = new Contatti();
-$daRipopolare = [];$errore = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {$valori = [
-        'nome'      => trim($_POST['nome'] ?? ''),
-        'cognome'   => trim($_POST['cognome'] ?? ''),
-        'email'     => trim($_POST['email'] ?? ''),
-        'telefono'  => trim($_POST['telefono'] ?? ''),
-        'oggetto'   => trim($_POST['oggetto'] ?? ''),
-        'servizio'  => trim($_POST['servizio'] ?? ''),
-        'messaggio' => trim($_POST['messaggio'] ?? '')
-    ];
-
-    $privacyAccettata = isset($_POST['Spunta']);
-    $controllo_telefono = preg_replace('/[\s\-\.]/', '',$valori['telefono']);
-
-    if (
-        empty($valori['nome']) ||
-        empty($valori['cognome']) ||
-        empty($valori['email']) ||
-        empty($valori['telefono']) ||
-        empty($valori['servizio']) ||
-        empty($valori['messaggio']) ||
-        !$privacyAccettata
-    ) {
-        $errore = "Errore: compila tutti i campi obbligatori e accetta la Privacy Policy!";
-        $daRipopolare =$valori;
-    } elseif (!filter_var($valori['email'], FILTER_VALIDATE_EMAIL)) {$errore = "Errore: l'indirizzo email non è valido!";
-        $daRipopolare =$valori;
-    } elseif (!preg_match('/^\+?[0-9]{6,15}$/', $controllo_telefono)) {$errore = "Errore: il numero di telefono non è valido!";
-        $daRipopolare =$valori;
-    } else {
-        $riga_dati = "Nome : {$valori['nome']} | Cognome : {$valori['cognome']} \vert{} Email : {$valori['email']} | Telefono : {$valori['telefono']} \vert{} Oggetto : {$valori['oggetto']} | Servizio : {$valori['servizio']} \vert{} Messaggio : {$valori['messaggio']}" . PHP_EOL;
-
-        file_put_contents('dati-form.txt', $riga_dati, FILE_APPEND);
-
-        $_SESSION['flash_successo'] = "Richiesta inviata con successo!";
-        header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?') . '#contatti');
-        exit;
-    }
-}
-
-$messaggioSuccesso =$_SESSION['flash_successo'] ?? '';
-unset($_SESSION['flash_successo']);
+<?php 
+require_once './funzioni_php/controllo_form.php';
+extract(ControlloForm());
 ?>
 <!DOCTYPE html>
 <html lang="it">
