@@ -35,7 +35,7 @@ function menuNav(): void {
 }
 
 function footer(): void { ?>
-    <p>&copy; 2026 Emanuele Ippoliti - Tutti i diritti riservati - Leggi anche la <a href="Cookie-policy.php" title="Pagina Cookie Policy">Cookie Policy</a></p>
+    <p>&copy; 2026 Emanuele Ippoliti - Tutti i diritti riservati - Leggi anche la <a href="cookie-policy.php" title="Pagina Cookie Policy">Cookie Policy</a></p>
 <?php
 }
 ?>

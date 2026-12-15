@@ -1,6 +1,18 @@
 <?php 
 require_once './funzioni_php/controllo_form.php';
+require_once './admin/connessione.php';
 extract(ControlloForm());
+
+$lavoriMacroarea = [];
+
+$stmt = $conn->prepare("SELECT id, titolo, descrizione, macroarea, dataCreazione FROM portfolio ORDER BY macroarea ASC, id DESC");
+if ($stmt && $stmt->execute()) {
+    $res = $stmt->get_result();
+    while ($riga = $res->fetch_assoc()) {
+        $lavoriMacroarea[$riga['macroarea']][] = $riga;
+    }
+    $stmt->close();
+}
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -17,16 +29,16 @@ extract(ControlloForm());
     </header>
 
     <main>
-        <?php foreach ($dati[2]['portfolio'] ?? [] as $item): ?>
+        <?php foreach ($lavoriMacroarea as $macroarea => $lavori): ?>
             <section class="card-progetto">
-                <h1><?= htmlspecialchars($item['macroarea']) ?></h1>
+                <h1><?= htmlspecialchars($macroarea, ENT_QUOTES, 'UTF-8') ?></h1>
 
                 <form action="lavoro.php" method="get" class="form-macroarea">
                     <select name="id" class="select-lavoro" onchange="this.form.submit()" required>
                         <option value="" disabled selected>Seleziona un lavoro...</option>
-                        <?php foreach ($item['lavori'] ?? [] as $lavoro): ?>
+                        <?php foreach ($lavori as $lavoro): ?>
                             <option value="<?= (int) $lavoro['id'] ?>">
-                                <?= htmlspecialchars($lavoro['titolo']) ?>
+                                <?= htmlspecialchars($lavoro['titolo'], ENT_QUOTES, 'UTF-8') ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -37,7 +49,7 @@ extract(ControlloForm());
         <div class="contatto">
             <div id="contatti" class="testo-contatti">
                 <h2>Contattami</h2>
-                <p>Compila il form per raccontarmi la tua idea: ti ricontatterò a breve per definire insieme il progetto.</p>
+                <p>Compila il form per chiedere informazioni o scrivermi un messaggio.</p>
             </div>
 
             <div class="form-contatti">
@@ -65,7 +77,7 @@ extract(ControlloForm());
                     </label>
 
                     <label>
-                        Ho letto e accetto la <a href="Privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
+                        Ho letto e accetto la <a href="privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
                         <input type="checkbox" name="Spunta" <?= isset($_POST['Spunta']) && !empty($daRipopolare) ? 'checked' : '' ?>>
                     </label>
 

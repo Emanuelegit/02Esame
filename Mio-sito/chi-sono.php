@@ -31,7 +31,7 @@ extract(ControlloForm());
         <div class="contatto">
             <div id="contatti" class="testo-contatti">
                 <h2>Contattami</h2>
-                <p>Compila il form per raccontarmi la tua idea: ti ricontatterò a breve per definire insieme il progetto.</p>
+                <p>Compila il form per chiedere informazioni o scrivermi un messaggio.</p>
             </div>
 
             <div class="form-contatti">
@@ -59,7 +59,7 @@ extract(ControlloForm());
                     </label>
 
                     <label>
-                        Ho letto e accetto la <a href="Privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
+                        Ho letto e accetto la <a href="privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
                         <input type="checkbox" name="Spunta" <?= isset($_POST['Spunta']) && !empty($daRipopolare) ? 'checked' : '' ?>>
                     </label>
 

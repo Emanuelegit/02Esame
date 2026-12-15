@@ -1,6 +1,12 @@
 $font-sito : Verdana;
 $colore-link : rgb(222 187 105);
 $sfondo : rgb(13 13 13);
+$pannello: rgb(24 24 24);
+$bordo: rgb(48 48 48);
+$testo: rgb(240 240 240);
+$testo-secondario: rgb(175 175 175);
+$rosso: rgb(210 75 75);
+$campo: rgb(34 34 34);
 
 //impostazioni bottoni
 @mixin Imposta-bottoni() {

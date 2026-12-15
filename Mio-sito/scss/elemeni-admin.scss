@@ -1,0 +1,181 @@
+@use "variabili-funzioni" as *;
+
+//gestione admin 
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sito;
+  background-color: $sfondo;
+  color: $testo;
+}
+
+header {
+  background-color: $pannello;
+  border-bottom: 1px solid $bordo;
+  padding: 14px 20px;
+
+  >nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    >a {
+      color: $colore-link;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+
+      &:hover {
+        background-color: $sfondo;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+main {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 20px;
+
+  >a {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 8px 14px;
+    background-color: $colore-link;
+    color: $sfondo;
+    text-decoration: none;
+    border-radius: 4px;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  >section {
+    background-color: $pannello;
+    border: 1px solid $bordo;
+    border-radius: 6px;
+    padding: 20px;
+
+    >h1 {
+      margin-top: 0;
+      font-size: 20px;
+      color: $colore-link;
+    }
+
+    >p {
+      color: $testo-secondario;
+    }
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: $pannello;
+  border: 1px solid $bordo;
+
+  >th,
+  td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid $bordo;
+    vertical-align: top;
+  }
+
+  >th {
+    color: $colore-link;
+    background-color: $sfondo;
+  }
+
+  >td {
+    color: $testo;
+
+    >a {
+      color: $colore-link;
+      text-decoration: none;
+      margin-right: 10px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &[href*="azione=elimina"] {
+        color: $rosso;
+      }
+    }
+  }
+
+  >tr:hover td {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+}
+
+//gestione form admin
+
+form {
+  max-width: 650px;
+  background-color: $pannello;
+  border: 1px solid $bordo;
+  border-radius: 6px;
+  padding: 20px;
+
+  >label {
+    display: block;
+    margin-bottom: 6px;
+    color: $colore-link;
+    font-size: 13px;
+  }
+
+  >input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="password"],
+  input[type="file"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    font-family: $font-sito;
+    font-size: 14px;
+    color: $testo;
+    background-color: $campo;
+    border: 1px solid $bordo;
+    border-radius: 4px;
+
+    &:focus {
+      outline: none;
+      border-color: $colore-link;
+    }
+  }
+
+  >textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  >button,
+  input[type="submit"] {
+    padding: 10px 18px;
+    font-family: $font-sito;
+    font-size: 14px;
+    background-color: $colore-link;
+    color: $sfondo;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

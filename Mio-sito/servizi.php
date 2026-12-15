@@ -1,6 +1,20 @@
 <?php 
 require_once './funzioni_php/controllo_form.php';
+require_once './admin/connessione.php';
 extract(ControlloForm());
+
+$servizi = [];
+
+$stmt = $conn->prepare("SELECT id, titolo, descrizione FROM servizi ORDER BY id ASC");
+if ($stmt && $stmt->execute()) {
+    $risultato = $stmt->get_result();
+    while ($riga = $risultato->fetch_assoc()) {
+        $servizi[] = $riga;
+    }
+}
+if ($stmt) {
+    $stmt->close();
+}
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -17,17 +31,21 @@ extract(ControlloForm());
     </header>
 
     <main>
-        <?php foreach ($dati[1] ?? [] as $chiave => $servizio): ?>
-            <div class="<?= htmlspecialchars($chiave) ?>">
-                <h1><?= htmlspecialchars($servizio['titolo']) ?></h1>
-                <p><?= htmlspecialchars($servizio['descrizione']) ?></p>
-            </div>
-        <?php endforeach; ?>
+        <?php if (!empty($servizi)): ?>
+            <?php foreach ($servizi as $servizio): ?>
+                <div class="servizio-item">
+                    <h1><?= htmlspecialchars($servizio['titolo'], ENT_QUOTES, 'UTF-8') ?></h1>
+                    <p><?= htmlspecialchars($servizio['descrizione'], ENT_QUOTES, 'UTF-8') ?></p>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>Nessun servizio disponibile al momento.</p>
+        <?php endif; ?>
 
         <div class="contatto">
             <div id="contatti" class="testo-contatti">
                 <h2>Contattami</h2>
-                <p>Compila il form per raccontarmi la tua idea: ti ricontatterò a breve per definire insieme il progetto.</p>
+                <p>Compila il form per chiedere informazioni o scrivermi un messaggio.</p>
             </div>
 
             <div class="form-contatti">
@@ -55,7 +73,7 @@ extract(ControlloForm());
                     </label>
 
                     <label>
-                        Ho letto e accetto la <a href="Privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
+                        Ho letto e accetto la <a href="privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
                         <input type="checkbox" name="Spunta" <?= isset($_POST['Spunta']) && !empty($daRipopolare) ? 'checked' : '' ?>>
                     </label>
 

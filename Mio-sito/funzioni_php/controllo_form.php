@@ -55,15 +55,38 @@ function ControlloForm(): array {
             $errore = "Errore: il numero di telefono non è valido!";
             $daRipopolare = $valori;
         } else {
-            // Messaggio di successo
-            $riga_dati = "Nome : {$valori['nome']} | Cognome : {$valori['cognome']} | Email : {$valori['email']} | Telefono : {$valori['telefono']} | Oggetto : {$valori['oggetto']} | Servizio : {$valori['servizio']} | Messaggio : {$valori['messaggio']}" . PHP_EOL;
+            require_once __DIR__ . '/../admin/connessione.php';
 
-            file_put_contents('dati-form.txt', $riga_dati, FILE_APPEND);
+            $stmt = $conn->prepare(
+                "INSERT INTO contatti (nome, cognome, email, telefono, oggetto, servizio, messaggio) VALUES (?, ?, ?, ?, ?, ?, ?)"
+            );
 
-            //Funzione per evitare che premendo F5 si rimandi il form 
-            $_SESSION['flash_successo'] = "Richiesta inviata con successo!";
-            header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?') . '#contatti');
-            exit;
+            if ($stmt) {
+                $stmt->bind_param(
+                    "sssssss",
+                    $valori['nome'],
+                    $valori['cognome'],
+                    $valori['email'],
+                    $valori['telefono'],
+                    $valori['oggetto'],
+                    $valori['servizio'],
+                    $valori['messaggio']
+                );
+
+                if ($stmt->execute()) {
+                    $stmt->close();
+                    $_SESSION['flash_successo'] = "Richiesta inviata con successo!";
+                    header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?') . '#contatti');
+                    exit;
+                }
+
+                $errore = "Errore durante il salvataggio della richiesta.";
+                $daRipopolare = $valori;
+                $stmt->close();
+            } else {
+                $errore = "Errore nella preparazione della query.";
+                $daRipopolare = $valori;
+            }
         }
     }
 
@@ -79,5 +102,6 @@ function ControlloForm(): array {
         'dati'              => $dati,
     ];
 }
+
 
 ?>

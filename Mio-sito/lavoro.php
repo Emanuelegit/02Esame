@@ -1,6 +1,13 @@
 <?php 
 require_once './funzioni_php/controllo_form.php';
+require_once './funzioni_php/lavori.php';
+require_once './admin/connessione.php';
 extract(ControlloForm());
+
+
+
+$idLavoro = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0;
+$lavoroTrovato = getLavoroById($conn, $idLavoro);
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -22,22 +29,29 @@ extract(ControlloForm());
                 <h1><?= htmlspecialchars($lavoroTrovato['titolo']); ?></h1>
                 <ul>
                     <li><?= htmlspecialchars($lavoroTrovato['descrizione']); ?></li>
-                    <li><?= htmlspecialchars($lavoroTrovato['tecnologie']); ?></li>
+                    <li><?= htmlspecialchars($lavoroTrovato['dataCreazione']); ?></li>
                 </ul>
             </fieldset>
             <fieldset>
-                <img src="./img/Logo-lavoro.jpg" alt="Logo del progetto" width="120">
-                <input type="button" value="Vai al sito">
+                <?php if (!empty($lavoroTrovato['immagine'])): ?>
+                    <img src="<?= htmlspecialchars('./img/' . basename($lavoroTrovato['immagine']), ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($lavoroTrovato['titolo'], ENT_QUOTES, 'UTF-8') ?>" width="120">
+                    <button><a href="www.google.com">Vai al sito</a></button>
+                <?php else: ?>
+                    <img src="./img/Logo-lavoro.jpg" alt="Logo del progetto" width="120">                   
+                <?php endif; ?>
+
+                <?php if (!empty($lavoroTrovato['link'])): ?>
+                    <a href="<?= htmlspecialchars($lavoroTrovato['link'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">Vai al sito</a>
+                <?php endif; ?>
             </fieldset>
         <?php else: ?>
             <p>Lavoro non trovato.</p>
-            <a href="portfolio.php">Torna al portfolio</a>
         <?php endif; ?>
 
         <div class="contatto">
             <div id="contatti" class="testo-contatti">
                 <h2>Contattami</h2>
-                <p>Compila il form per raccontarmi la tua idea: ti ricontatterò a breve per definire insieme il progetto.</p>
+                <p>Compila il form per chiedere informazioni o scrivermi un messaggio.</p>
             </div>
 
             <div class="form-contatti">
@@ -65,7 +79,7 @@ extract(ControlloForm());
                     </label>
 
                     <label>
-                        Ho letto e accetto la <a href="Privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
+                        Ho letto e accetto la <a href="privacy-policy.php" title="Pagina Privacy Policy">Privacy Policy</a>
                         <input type="checkbox" name="Spunta" <?= isset($_POST['Spunta']) && !empty($daRipopolare) ? 'checked' : '' ?>>
                     </label>
 
